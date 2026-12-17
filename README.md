@@ -1,6 +1,8 @@
 # 神保町物語調査員
 
-黒猫のしおりと四つの店をめぐる、謎解きまち歩きの体験版です。
+[![神保町物語調査員　四つの店、四枚の栞、ひとつの謎。](cover.jpg)](https://komanbe.github.io/jimbocho-story-walk/#cover)
+
+黒猫のしおりと四つの店をめぐる、謎解きまち歩きの体験版です。表紙の「四つの物語をのぞく」から気になる店を選べます。
 
 [体験版をひらく](https://komanbe.github.io/jimbocho-story-walk/)　／　[店頭ポスターをひらく](poster.pdf)　／　[四枚の栞を印刷する](bookmarks.pdf)
 
