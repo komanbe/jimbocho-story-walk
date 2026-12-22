@@ -2,7 +2,7 @@
 
 [![神保町物語調査員　四つの店、四枚の栞、ひとつの謎。](cover.jpg)](https://komanbe.github.io/jimbocho-story-walk/#cover)
 
-黒猫のしおりと四つの店をめぐる、スマートフォン用の謎解きまち歩きです。パソコンでは、スマホでひらくためのQRコードが表示されます。
+黒猫のしおりと四つの店をめぐる、スマートフォン用の謎解きまち歩きです。パソコンでも中央のスマホ画面をクリックして最後まで遊べます。隣には進行状況とスマホ用のQRコードを表示します。
 
 [体験版をひらく](https://komanbe.github.io/jimbocho-story-walk/)　／　[店頭ポスターをひらく](poster.pdf)　／　[四枚の栞を印刷する](bookmarks.pdf)
 
