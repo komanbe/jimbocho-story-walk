@@ -975,6 +975,22 @@ button.lens-target {pointer-events:auto;cursor:pointer}button.lens-target:active
  .shop-dialogue .primary:not(.enter){min-height:45px;padding-block:9px}
 }
 
+/* Each remark stays visible next to the keeper's response. */
+.talk-head:has(.talk-echo:not(:empty)){gap:6px}
+.talk-echo:not(:empty){
+ padding:4px 10px; background:#e7eeeb; border-radius:12px 12px 2px 12px;
+ color:#244654;font-size:12px;letter-spacing:.02em;max-width:66%;
+ white-space:normal;overflow-wrap:anywhere;line-height:1.55
+}
+.talk-echo:not(:empty)::before{content:"あなた";margin-right:.65em;color:#48616c;font-weight:450}
+.shop-prompts,.talk-options{gap:5px;flex-wrap:wrap}
+.shop-prompts button,.talk-suggestion{padding-inline:8px;font-size:clamp(11px,3.06vw,13px);letter-spacing:0}
+.shop-prompts button:last-child{background:transparent;border-color:#c9c4b7}
+@media(max-width:350px){
+ .shop-prompts button,.talk-suggestion{font-size:10.5px;padding-inline:6px}
+ .talk-echo:not(:empty){font-size:11px;padding:4px 7px;max-width:61%}
+}
+
 .jh-special{display:flex;align-items:center;gap:7px;margin:18px 0 0}
 .jh-special button{white-space:nowrap;padding:0 4px;display:flex;align-items:center;justify-content:center;gap:5px;color:#193043;flex:1;min-height:40px;border:1px solid #b6c0c0;border-radius:5px;font:580 12px/1.35 var(--sans);letter-spacing:0;background:#fffaf0}
 .jh-special button:hover{background:#193043;color:white}
@@ -6051,6 +6067,71 @@ function guideAnswer(line,question,reply,done){
  },quietGuide.matches?220:Math.min(1340,880+question.length*17+reply.length*3))
 }
 
+// Short exchanges shared by the introduction, the four shops and the notebook.
+// The next suggestions follow the last remark, while questions still use the guide.
+const remarks=[
+ {opening:['直筆なんだ','手紙っていいな'],clue:['八枚も！','気になるなあ'],closing:['朱印が小さい','手紙を書きたい'],
+  replies:[
+   [/八枚|8枚|はちまい|長文|長い手紙|長すぎ|長かった/,'私も、思わず数え直しました。八枚目にやっと名前を書いたとき、ほっとしたでしょうね。'],
+   [/朱印|小さな印|はんこ|判子|印が小さ/,'あの小さな赤、目に残りますね。ずっと墨の色を追ってきたせいでしょうか。'],
+   [/書きたい|書こう|書いてみ|出したい|送りたい/,'いいですねえ。「今日、神保町でね」って、もう書き出しができましたよ。'],
+   [/直筆|筆跡|手書き|字が|字に|文字が/,'ええ。字の大きさがふっと変わると、ここで何か考えたのかな、と手が止まるんです。'],
+   [/謝る|謝り|詫び|つらい|大変そう/,'私なら「ごめんなさい」のあと、しばらく筆が止まってしまいそうです。'],
+   [/手紙|便箋|封筒/,'私も手紙は捨てられなくてね。封筒の裏の、ちょっと斜めになった名前まで懐かしくて。'],
+   [/切符|どこまで|行き先/,'私も行き先を想像します。読んでいたのは通勤の電車かな、それとも旅の途中かなって。'],
+   [/宝探し|宝物|わくわく/,'そうそう。探していた本より、その隣にあった一冊に夢中になったりしてね。'],
+   [/古本|古書|本屋|本が好き|本がすき|紙の匂い|本の匂い/,'私もです。古本から、前の持ち主が挟んだ切符がひらりと落ちてくる。あれが好きでね。'],
+   [/太宰|だざい|気になる|読みたい/,'私も気になってね。太宰の小説を読むつもりが、つい手紙のほうを先に開いてしまうんです。']
+  ]},
+ {opening:['本物みたい','見てみたい'],clue:['重そう！','動けるのかな'],closing:['めくれなそう','会いたかった'],
+  replies:[
+   [/重そう|重い|動け|動き|暑そう/,'見ている私まで肩がこってきましたよ。あの格好で、いちばん下の棚に手が届くかなあ。'],
+   [/指|手袋|めく|読め/,'ああ、やっぱり指先が気になりますよね。一枚だけめくるつもりが、三章くらい進んでしまいそうです。'],
+   [/会い|会え|会って|会いた|本物|見てみ|見たい|かっこ|格好|騎士|鎧|よろい|中世/,'私もひと目、見たかったなあ。本を買ったら、鎧の手でお釣りを渡してくれたのかしら。']
+  ]},
+ {opening:['いい香り','ひと休みしたい'],clue:['ミルクたっぷり','ストレート派'],closing:['飲みたくなった','きれいな色'],
+  replies:[
+   [/すとれーと|そのまま|みるくなし|入れない|入れず/,'最初のひと口は私もそのまま。湯気と一緒に、茶葉の香りがふわっと届くんですよね。'],
+   [/みるく|牛乳|色|たっぷり|白い雲/,'私もつい、もうひと注ぎ。白い雲がカップの中でほどけていくのを見ていたくてね。'],
+   [/香り|におい|匂い|休み|ひと息|疲れ|飲み|紅茶|こうちゃ|お茶|喫茶/,'私も一杯、飲みたくなりました。タカノの階段を下りて、ポットが届くまで本を少し読む。いい時間です。']
+  ]},
+ {opening:['窓がすてき','猫がかわいい'],clue:['右を向いてる','しおり発見！'],closing:['逆になった！','刷ってみたい'],
+  replies:[
+   [/窓|たいる|建物|建築|らいおん/,'あの窓、つい見上げてしまいます。上からライオンと目が合うと、なんだか挨拶したくなってね。'],
+   [/左右|逆|反対|右|左|振り向|向き|ひっくり/,'鼻先に気づきましたね。しおりはじっとしてるのに、こちらが首をかしげてしまいます。'],
+   [/刷|版画|彫|描きたい|描いて|作りたい/,'私は紙の角をつまんで、そっとめくる瞬間が好きです。猫の耳が片方ずつ見えてくるんですよ。'],
+   [/撫で|なで|もふ|ふわふわ|触り/,'しおりは、あごの下をなでると目を細めるんです。おや、もう待ってますね。'],
+   [/また会|連れて|連れ帰|一緒に|ついてき/,'それなら、しおりもお供しましょう。途中で日なたを見つけると、ちょっと長い休憩になりますけどね。'],
+   [/すかーふ|赤い|首輪|似合/,'赤がよく映えるでしょう。おかげで、本棚の陰に隠れてもすぐ見つかります。'],
+   [/猫|ねこ|しおり|かわい|可愛|にゃ|この子|癒や|癒さ/,'ふふ、黒猫のしおりです。かわいいって言われると、知らん顔をして、しっぽだけで返事をするんですよ。']
+  ]}
+];
+const firstComments=['古本が好き','猫がかわいい','紅茶が飲みたい'];
+const followUps=[['手紙っていいな','直筆なんだ'],['重そう！','会いたかった'],['ミルクたっぷり','ストレート派'],['なでたいな','赤が似合う']];
+function respondToComment(m,shop,previous=''){
+ if(!m||/[?？]|教えて|どこ|いつ|何を|なぜ|なんで|どうして|行きたい場所|撮りたい|撮る|かめら|どんな|どうや|どれ|だれ|誰|宛て|行き方|ひんと|おすすめ|名前|合言葉|撮影|しおりって|しおりのこと|ほかの|別の|次の店|次は|わかった|ありがとう|こんにちは|このお店|くいず|どの|宛の|あそび方|使い方|いつから|料金|場所|目印|遊び方|どっち|なんという|知りたい|探すの/.test(m))return;
+ const here=shop>=0?shop:0;
+ const match=(i,reply)=>({shop:i,line:reply===previous?reflections[i]:reply});
+ if(/遊び|くいず|たいけん|自己紹介|時間|費用|本屋の場所|どの店|店を|話して|次に|なにを/.test(m))return;
+ if(/苦手|嫌い|好みじゃ|好きじゃ|こわい|怖い/.test(m))return {shop,line:'そうでしたか。それなら、ここはちょっと通り過ぎましょう。寄り道の行き先はいくらでもありますから。'};
+ if(/難し|わからな|分からな|むずかし|助け/.test(m))return;
+ if(/かなしい|悲し|寂し|さびし|切な|せつな|さみし/.test(m))return match(here,'そうですね。読み終わっても、すぐ次のページへ行く気になれない時があります。少し、ここにいましょう。');
+ for(const i of [here,...[0,1,2,3].filter(n=>n!==here)]){
+  for(const [pattern,line] of remarks[i].replies)if(pattern.test(m))return match(i,line)
+ }
+ if(shop<0&&/いいね|楽し|おもしろ|面白|素敵|すてき|わくわく|わかる|最高|うれし/.test(m))return {shop,line:'私も、店の扉を開ける前がいちばんわくわくするんです。どんな一冊が待っているかなあって。'};
+ if(/びっくり|驚い|すご|凄|まさか|へえ|へぇ|おもしろ|面白|素敵|すてき|いいね|なるほど|わかる|たしかに|確かに|ほんと|そうだね|それな|いいな|楽し|最高|うれし|嬉し/.test(m)){
+  const lines=[['私はね、書いた人より、受け取った人がどんな顔をしたのか気になってしまうんです。','この店では、本を閉じたあとまで想像が続くんですよね。'],['まさか本屋で、金属のこすれる音がするなんて。私も思わず振り返りそうです。','棚の向こうから兜が見えたら、二度見してしまいますね。'],['そうそう。ほんのひとさじで、お茶の色も、香りも変わるんですよね。','カップを両手で包むと、肩の力までふっと抜けるんです。'],['おや、しおりも同じ気持ちみたい。さっきから耳がぴくぴくしていますよ。','しおりと一緒だと、いつもは素通りする窓まで気になりますね。']][here];
+  return match(here,previous===lines[0]?lines[1]:lines[0])
+ }
+}
+function commentPrompts(i,phase,previous=''){
+ const base=remarks[i][phase];
+ const options=[...new Set([...base,...followUps[i],...remarks[i].closing])].filter(x=>x!==previous);
+ const question=phase==='clue'?'ヒントは？':phase==='closing'?'次はどこへ？':shopTalks[i].ask;
+ return [...options.slice(0,2),question].map(q=>'<button type="button" data-shop-ask>'+q+'</button>').join('')
+}
+
 // Chapter previews never replace the visitor's saved walk.
 window.walkPreview=false;
 let savedWalk=null,lastSpot=0;
@@ -6079,17 +6160,21 @@ window.walkJump=function(index){
  }
  go(['invitation','map','arrival','puzzle','end'][index])
 };
-function freshDialogue(){return {line:'黒猫のしおりと、四つの店に眠る物語を探してみませんか。まずは何が気になりますか？',ask:'',topic:'',shop:-1,turn:0,alias:''}}
+function freshDialogue(){return {line:'おや、黒猫のしおりが席を空けてくれましたよ。神保町を歩く前に、ここで少しおしゃべりでも。',ask:'',topic:'',shop:-1,turn:0,alias:''}}
 let conversation=freshDialogue();
 function suggestions(){
- const a=conversation.shop>=0?[conversation.topic==='directions'?'目印は？':'どこにあるの？',conversation.topic==='clue'?'もう少しヒント！':'どんな謎？','ほかのお店は？']:['おすすめの店は？','猫の名前は？','遊び方は？'];
+ const {shop,ask,topic,line}=conversation;
+ const choices=[['宝探しみたい','手紙も好き'],followUps[1],followUps[2],['なでたいな','赤が似合う','一緒に歩きたい']];
+ if(line.includes('切符'))choices[0].unshift('旅の切符かな');
+ const more=topic==='directions'?'ほかのお店は？':topic==='comment'&&!line.includes(S[shop]?.short)?'おすすめの店は？':'どこにあるの？';
+ const a=shop<0?firstComments:[...new Set([...choices[shop],...remarks[shop].closing])].filter(x=>x!==ask).slice(0,2).concat(more);
  return a.map(q=>'<button type="button" class="talk-suggestion">'+q+'</button>').join('')
 }
 function talkView(){
  return `<div class="talk-head"><span>物語案内人</span><span class="talk-echo">${safe(conversation.ask)}</span></div>
  <div data-voice aria-live="polite" aria-atomic="true" class="talk-line"><h1 id="welcome-title">${conversation.ask?'':'本の街へ、ようこそ。'}</h1><p>${safe(conversation.line)}</p></div>
  <div class="talk-options">${suggestions()}</div>
- <form id="talkForm"><input type="text" id="guideText" aria-label="案内人に話しかける" autocomplete="off" maxlength="96" placeholder="案内人に話しかける…"><button type="submit" aria-label="送信">${I('arrow')}</button></form>`
+ <form id="talkForm"><input type="text" id="guideText" aria-label="案内人に感想や質問を送る" autocomplete="off" maxlength="96" placeholder="感想や気づいたことをひと言…"><button type="submit" aria-label="送信">${I('arrow')}</button></form>`
 }
 function talkTo(raw){
  const q=raw.trim(),m=normalize(q).toLowerCase(),c=conversation;
@@ -6107,11 +6192,14 @@ function talkTo(raw){
  const mentioned=[/八木|やぎしょてん/,/書泉|ぐらんで/,/たかの|紅茶専門/,/文房堂|ぶんぽうどう/].findIndex(r=>r.test(m));
  const i=mentioned===-1?c.shop:mentioned;
  if(mentioned>=0)c.shop=state.shop=mentioned;
+ const comment=respondToComment(m,i,c.line);
  let reply='';
- if(user&&!/好き|すき|嫌い|苦手/.test(q)){c.alias=user[1];reply=c.alias+'さん、はじめまして。しおりも覚えたようですよ。古書と紅茶、どちらがお好きですか？'}
- else if(/ありがとう|さんきゅ|たすか|助か/.test(m))reply=me+'どういたしまして。寄り道も調査のうちですよ。ほかに気になるものはありますか？';
+ if(user&&!/好き|すき|嫌い|苦手/.test(q)){c.alias=user[1];reply=c.alias+'さん、はじめまして。しおりも耳をぴんと立てて、覚えたみたいです。'}
+ else if(/ありがとう|さんきゅ|たすか|助か/.test(m))reply=me+'こちらこそ。誰かと話すと、いつもの通りも少し違って見えるんです。';
+ else if(comment){reply=comment.line;c.topic='comment';if(comment.shop>=0)c.shop=state.shop=comment.shop}
  else if(/写真|かめら|撮[るり影]|えはがき|絵はがき/.test(m))reply=topic(3,'猫を撮るなら文房堂の調査です。撮影できる場所で一枚どうぞ。撮れないときは、私の挿絵でも遊べますよ。');
  else if(/しおりって|猫の名前|ねこのなまえ|この子|ねこの名前|くろねこ|黒猫|しおりのこと/.test(m))reply=topic(3,'この子は「しおり」。本に挟む栞と同じ名前です。猫がお好きなら、文房堂の版画から始めてみませんか？');
+ else if(i===0&&/誰に|誰への|だれに|だれへの|宛先/.test(m))reply=shopTalks[0].detail;
  else if(/あなた|おじい|案内人|お名前|誰|だれ|自己紹介/.test(m))reply='私はこの古書店の店主で、街の物語の案内人です。隣の黒猫はしおり。今日は一緒に、どんなものを探しましょう？';
  else if(i>=0&&/どこ|場所|住所|行き方|道順|最寄|目印|駅から/.test(m)){
    reply=routeReply(i,m,c.topic==='directions');c.topic='directions'
@@ -6127,10 +6215,11 @@ function talkTo(raw){
  else if(/太宰|だざい|手紙|文豪|八木|小説|古書|本屋|古本|読書|文学/.test(m))reply=topic(0,shopTips[0]);
  else if(/時間|無料|費用|料金|お金|何分|いくら/.test(m))reply='体験版は無料です。今日はお店へ行かずに、この画面だけで最後まで試せます。途中で本を閉じても、同じブラウザで再開できますよ。';
  else if(/あそび|遊び|遊ぶ|どうや|進め|みっしょん|謎|栞|しおり|何を|なにする|始め|はじめ方|やり方/.test(m))reply='四つのお店で物語を一つずつ探すと、栞が四枚そろいます。最後に並べて、裏の文字に隠れた言葉を見つけてくださいね。';
+ else if(i>=0&&c.topic==='comment'&&/おすすめ|お勧め/.test(m))reply=topic(i,shopTips[i]);
  else if(/おすすめ|お勧め|どこ|最初|店|まよ|お任せ|おまかせ/.test(m))reply=topic((i+1)%4,shopTips[(i+1)%4]);
  else if(/神保町|じんぼうちょう|まちあるき|街歩き/.test(m))reply='ここは本の街、神保町。古書店から画材店、紅茶の香る地下のお店まで、少し歩くだけで物語が変わるんです。';
- else if(/こんにちは|こんにちわ|はじめまして|よろしく|おはよう|こんばんは|やあ|はろー|hello|はい|どうも/.test(m))reply=me+'ようこそ。しおりもごあいさつしていますよ。今日は本を探しに？　それとも、猫に会いに？';
- else reply=me+'「'+[...q].slice(0,16).join('')+([...q].length>16?'…':'')+'」ですか。'+(c.turn%2?'お話を聞かせてくれてありがとう。神保町で気になるのは、古い本、猫、それとも紅茶ですか？':'この街の四つのお店ならご案内できますよ。気になるものを一つ教えてください。');
+ else if(/こんにちは|こんにちわ|はじめまして|よろしく|おはよう|こんばんは|やあ|はろー|hello|はい|どうも/.test(m))reply=me+'こんにちは。おや、しおりが先にお辞儀をしましたね。いつもは人見知りするのに。';
+ else reply=me+(c.turn%2?'そのひと言、今日の散歩の題名にしたくなりますね。私もあとで帳面に書いておこうかな。':'そんなふうに感じたんですね。同じ道を歩いても、人によって足を止めるところが違う。そこが面白くてね。');
  if(c.line===reply&&c.shop>=0)reply=['いちばん気になるのは、八枚目の最後の一行です。あなたなら、どんな言葉で手紙を結びますか？','しおりは、騎士の手袋が気になるようです。あれで薄いページをめくれるのかな。','ちなみに私は、ミルクが雲のように広がるところが好きなんです。あなたはストレート派ですか？','しおりは右を向いていますね。ではその姿を板に彫って、紙に刷ったらどうなるでしょう。'][c.shop];
  c.line=reply;
  const input=$('#guideText');input.value='';input.blur();
@@ -6218,28 +6307,28 @@ function clueShelf(i){
 // Two short conversations with the bookseller. Replies stay on the device.
 const shopTalks = [
   {
-    intro:'八木書店は、昭和九年に生まれた本屋です。ここでは、作家が自分の手で書いた原稿や手紙も扱っているんですよ。',
-    clue:'まずは、太宰治の本が並ぶ棚を探してみましょう。ある短編がきっかけで、太宰は八枚もの詫び状を書いたんです。',
+    intro:'昭和九年生まれの八木書店です。私がつい見入ってしまうのは、作家が自分の手で書いた手紙なんですよ。',
+    clue:'太宰治は、ある短編のことで八枚もの詫び状を書きました。まずは太宰の本が並ぶ棚を探しましょう。',
     ask:'誰への手紙？',
     match:/手紙|てがみ|太宰|だざい|短編|詫び|原稿|便箋|だれ|誰|編集/,
     detail:'新潮社の編集者、楢崎勤に宛てた手紙です。日付は昭和十一年八月三日。太宰は筆で、和紙に一枚ずつ書きました。'
   },
   {
-    intro:'青い「趣味の本屋」の看板が目印の、書泉グランデです。本と一緒に、中世ヨーロッパの道具まで並ぶ一角があるんですよ。',
+    intro:'書泉グランデの棚をのぞいてみてください。中世ヨーロッパの本の隣に、当時の道具まで。私なら日が暮れるまでここにいられます。',
     clue:'中世ヨーロッパの本棚を探してみましょう。ある催しで、本の世界から抜け出したような人が店番をしたそうです。さて、どんな姿だったかな？',
     ask:'どんな道具？',
     match:/中世|歴史|よろい|鎧|騎士|きし|甲冑|道具|店番|催し|ふぇあ|羊皮紙/,
     detail:'「ヒストリ屋」という催しでは、身に着けられる鎧の部品や、羊皮紙、手紙に封をするための蝋まで並んだそうですよ。'
   },
   {
-    intro:'すずらん通りから地下へ下りると、ティーハウスタカノ。昭和四十九年から、ポットでいれた紅茶の香りを届けてきたお店です。',
+    intro:'すずらん通りの地下に、昭和四十九年から続くティーハウスタカノがあります。ああ、紅茶の香りが恋しくなってきました。',
     clue:'紅茶のカップに注目してください。濃い紅茶に白いミルクを注いで、少しずつ色が変わっていくところを想像してみましょう。',
     ask:'ミルクの量は？',
     match:/ミルク|みるく|牛乳|紅茶|こうちゃ|ぽっと|香り|色|量|飲み|注文/,
     detail:'店主は、牛乳の入った小さな器が、たっぷり残ったまま戻ってくるのに気づきました。そこから、お客さんに紅茶の色の話をしたんです。'
   },
   {
-    intro:'アーチの窓が並ぶ建物が文房堂です。明治二十年に創業した画材店で、二階には版画の道具がそろっています。',
+    intro:'あのアーチ窓が並ぶ建物が、明治二十年創業の文房堂です。おや、しおりも窓を見上げていますね。',
     clue:'今度は猫の絵や置き物を探しましょう。鼻先は右と左のどちらを向いていますか？　見つからなければ、私の挿絵で試せますよ。',
     ask:'窓にいるのは？',
     match:/猫|ねこ|らいおん|窓|建物|絵|画材|版画|はんが|模型|置き物/,
@@ -6248,17 +6337,18 @@ const shopTalks = [
 ];
 function shopchat(){return shopDialogue(false)}
 function shopclue(){return shopDialogue(true)}
-function shopDialogue(clue,closing=false,comment=""){
+function shopDialogue(clue,closing=false,comment="",note=""){
   const i=state.shop, t=shopTalks[i];
-  return `<article class="wrap shop-dialogue" aria-label="${S[i].name}の案内">
+  const phase=closing?'closing':clue?'clue':'opening';
+  return `<article class="wrap shop-dialogue" data-phase="${phase}" aria-label="${S[i].name}の案内">
     ${banner(i,closing?'調査を終えて':clue?'探すもの　2 / 2':'お店の紹介　1 / 2')}
     ${portrait('shop')}
-    <div class="talk-head"><span>物語案内人</span><span class="talk-echo"></span></div>
+    <div class="talk-head"><span>物語案内人</span><span class="talk-echo">${safe(note)}</span></div>
     <p data-voice class="shop-speech" aria-live="polite" aria-atomic="true">${closing?comment:clue?t.clue:t.intro}</p>
-    <div class="shop-prompts">${[t.ask,closing?'次はどこへ？':clue?'ヒントは？':'何を探すの？'].map(q=>'<button type="button" data-shop-ask>'+q+'</button>').join('')}</div>
+    <div class="shop-prompts">${commentPrompts(i,phase)}</div>
     <form id="shopTalkForm">
-      <input id="shopQuestion" aria-label="案内人にお店のことを聞く" type="text" maxlength="96" autocomplete="off" enterkeyhint="send" placeholder="お店のことを聞いてみる…">
-      <button type="submit" aria-label="質問を送信">${I('arrow')}</button>
+      <input id="shopQuestion" aria-label="案内人に感想や質問を送る" type="text" maxlength="96" autocomplete="off" enterkeyhint="send" placeholder="感想や気づいたことをひと言…">
+      <button type="submit" aria-label="ひと言送る">${I('arrow')}</button>
     </form>
     ${closing?btn('pass','次のミッションへ'):clue?btn('investigate','移動する'):btn('shopclue','次へ')}
   </article>`;
@@ -6267,9 +6357,12 @@ function askShopGuide(raw){
   const view=$('.shop-dialogue'), q=raw.trim();
   if(!view||!q)return;
   const m=normalize(q), s=S[state.shop], t=shopTalks[state.shop];
+  const speech=view.querySelector('.shop-speech');
+  const comment=respondToComment(m,state.shop,speech.textContent);
   let reply;
   if(/料金|値段|注文が必要|いくら|入店|買わ|費用|来店/.test(m))reply='この体験版は無料で、来店も購入も必要ありません。画面の手がかりだけで進めますよ。';
   else if(/撮影|写真|かめら/.test(m))reply='撮影が許されている場所で、人が写らないようにしましょう。撮らずに進んでも、栞はもらえますよ。';
+  else if(comment)reply=comment.line;
   else if(/棚|こーなー|売り場/.test(m)&&/どこ|場所|探す/.test(m))reply=tasks[state.shop][1];
   else if(state.page==='debrief'&&/次|つぎ/.test(m))reply=count()===3?'最後の栞を受け取って、四枚並べて裏返してみてください。':'まずは「'+s.keyword+'」が合言葉です。これを伝えて栞をもらいましょう。'+nextRemark();
   else if(/どこ|場所|住所|道順|駅|行き方|目印/.test(m))reply=routeReply(state.shop,m);
@@ -6282,8 +6375,10 @@ function askShopGuide(raw){
   else if(/栞|しおり|合言葉/.test(m))reply='お店の謎を解いて物語を読めば、合言葉がわかります。体験版の栞は、画面の中でお渡ししますよ。';
   else if(t.match.test(m))reply=t.detail;
   else if(/どんな|紹介|歴史|いつから|お店|本屋|八木|書泉|たかの|文房堂/.test(m))reply=t.intro;
-  else reply='それは、私も気になりますね。'+reflections[state.shop];
-  guideAnswer(view.querySelector('.shop-speech'),q,reply);
+  else reply='そう感じたんですね。'+reflections[state.shop];
+  guideAnswer(speech,q,reply,()=>{
+    view.querySelector('.shop-prompts').innerHTML=commentPrompts(state.shop,view.dataset.phase,q)
+  });
   const field=view.querySelector('#shopQuestion');
   field.value='';field.blur();
 
@@ -6315,9 +6410,12 @@ function nextRemark(){
 }
 function debrief(){
  const i=state.shop,memo=state.notes[i]||'';
- const note=memo?'「'+[...memo].slice(0,14).join('')+([...memo].length>14?'…':'')+'」と書いてくれましたね。':'';
- const praise=['太宰の手紙にたどり着きましたね。','鎧の店番に会えましたね。','紅茶の色の秘密、見つけましたね。','版画の猫が振り向く瞬間、見えましたか？'][i];
- return shopDialogue(false,true,name()+'さん、'+(note?safe(note):praise)+nextRemark())
+ const thought=respondToComment(normalize(memo),i);
+ const praise=['太宰の手紙にたどり着きましたね。最後の小さな朱印、私も好きなんです。','鎧姿で本を渡すところ、私も見たかったなあ。','あの色を思い出すと、もう一杯ほしくなりますね。','紙をめくる一瞬で、猫が振り向きましたね。'][i];
+ const line=thought?.line||praise;
+ const nextShop=S.find((_,n)=>n!==i&&!complete(n));
+ const next=nextShop?'次は、'+nextShop.short+'へ行きましょう。':'さあ、最後の栞を受け取りましょう。';
+ return shopDialogue(false,true,name()+'さん、'+line+next,memo)
 }
 
 function letterPlate(){
