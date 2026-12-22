@@ -4,7 +4,7 @@
 
 黒猫のしおりと四つの店をめぐる、スマートフォン用の謎解きまち歩きです。パソコンでも中央のスマホ画面をクリックして最後まで遊べます。隣には進行状況とスマホ用のQRコードを表示します。
 
-[体験版をひらく](https://komanbe.github.io/jimbocho-story-walk/)　／　[店頭ポスターをひらく](poster.pdf)　／　[四枚の栞を印刷する](bookmarks.pdf)
+[3Dの案内人に会う](https://komanbe.github.io/jimbocho-story-walk/#guide)　／　[体験版をひらく](https://komanbe.github.io/jimbocho-story-walk/)　／　[店頭ポスターをひらく](poster.pdf)　／　[四枚の栞を印刷する](bookmarks.pdf)
 
 [まち歩きカメラを試す](https://komanbe.github.io/jimbocho-story-walk/#camera)　／　[ポスターの謎から始める](https://komanbe.github.io/jimbocho-story-walk/#poster)
 
@@ -25,3 +25,5 @@
 - [文房堂 神田店のフロア案内](https://www.bumpodo.co.jp/kanda/) と [千代田区の文房堂ビル解説](https://www.city.chiyoda.lg.jp/documents/4200/13-bumbodobiru-r405.pdf)
 
 この体験版の案内人、黒猫と猫の版画は創作です。各店の公式企画や現在の展示内容を表すものではありません。
+
+案内人と黒猫の立体シーンの描画には [Three.js](https://threejs.org/) を使っています。[MIT License](THREE-LICENSE.txt)
