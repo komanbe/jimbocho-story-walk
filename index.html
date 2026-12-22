@@ -624,7 +624,10 @@ dialog{background:#fffef9;border:0;border-radius:12px;box-shadow:0 22px 85px #0c
   inset-block: 8px;
   border-left: 1px solid var(--jh-line);
 }
-.jh-flow li {
+.jh-flow button {
+  width: 100%;
+  position: relative;
+  min-height: 40px;
   display: flex;
   align-items: center;
   gap: 16px;
@@ -643,11 +646,17 @@ dialog{background:#fffef9;border:0;border-radius:12px;box-shadow:0 22px 85px #0c
   letter-spacing: .03em;
   background: #f5f2e9;
 }
-.jh-flow li[aria-current] { color: #b72b1b; font-weight: 650 }
-.jh-flow li[aria-current] span {
+.jh-flow button[aria-current] { color: #b72b1b; font-weight: 650 }
+.jh-flow button[aria-current] span {
   background: #d73621;
   color: #fff;
   clip-path: polygon(0 0,100% 0,100% 100%,50% 81%,0 100%);
+}
+.jh-flow button svg { width: 17px; height: 17px; margin-left: auto; opacity: .7; transition: transform .16s }
+.jh-return:not([hidden]) { display: flex; align-items: center; gap: 9px; min-height: 37px; margin-top: 9px; font: 550 13px/1.4 var(--sans); color: var(--ink) }
+@media(hover:hover) {
+  .jh-flow button:not([aria-current]):hover,.jh-return:hover { color: var(--ink); background: #172f3c0d }
+  .jh-flow button:hover svg { transform: translateX(3px); opacity: 1 }
 }
 .jh-count {
   display: flex;
@@ -713,9 +722,9 @@ dialog{background:#fffef9;border:0;border-radius:12px;box-shadow:0 22px 85px #0c
   .jh-page {
     --jh-gap: clamp(25px,6vw,65px);
     --jh-side: clamp(202px,25vw,232px);
-    grid-template-columns: auto var(--jh-side);
+    grid-template-columns: var(--jh-side) auto;
     grid-template-rows: 1fr 1fr;
-    grid-template-areas: "phone flow" "phone extras";
+    grid-template-areas: "flow phone" "extras phone";
   }
   .jh-index { align-self: end }
   .jh-mast { display: none }
@@ -753,6 +762,15 @@ dialog{background:#fffef9;border:0;border-radius:12px;box-shadow:0 22px 85px #0c
 }
 @media(max-height: 350px) {
   .jh-page { --jh-scale: .615 }
+}
+@media(max-width:990px),(max-height:590px) {
+  .jh-flow button { min-height: 33px; gap: 10px; font-size: 13px; letter-spacing: .03em }
+  .jh-return:not([hidden]) { margin-top: 4px; min-height: 32px }
+}
+@media(max-height: 385px) {
+  .jh-flow { gap: 2px }
+  .jh-index h1 { margin: 0 0 7px; font-size: 18px }
+  .jh-count { margin-top: 7px; padding-top: 9px; gap: 9px; font-size: 12px }
 }
 /* PCから幅を狭めた場合も操作や入力内容をそのまま引き継ぐ。 */
 @media(max-width:680px),(pointer:coarse) and (orientation:landscape) and (max-height:600px) {
@@ -895,6 +913,27 @@ button.lens-target {pointer-events:auto;cursor:pointer}button.lens-target:active
 .host-hint .host-tip{display:none}
 .guide-chip img{object-position:26% 38%}
 @media(prefers-reduced-motion:reduce){.host-tip{display:none}}
+
+.welcome-invitation{padding-top:clamp(10px,2vh,22px)}
+.welcome-invitation .welcome-portrait{height:min(37svh,84vw,355px);border-radius:6px}
+.welcome-invitation .welcome-copy{padding-top:13px}
+.talk-head{display:flex;align-items:center;gap:9px;font:600 12px/1.65 var(--sans);color:var(--rust);letter-spacing:.05em}
+.talk-head:before{content:"";background:var(--red);height:2px;width:19px;flex-shrink:0}
+.talk-head>span:first-child{white-space:nowrap}
+.talk-echo{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-left:auto;max-width:63%;color:#476174}
+.talk-echo:not(:empty):before{content:"あなた　";font-size:10px}
+.talk-line h1{font-size:clamp(20px,5.5vw,24px);margin:5px 0 3px}
+.talk-line h1:empty{display:none}.talk-line p{font-size:clamp(14px,3.85vw,16px);text-indent:0;line-height:1.75;margin:6px 0 8px}
+.talk-options{display:flex;align-items:center;justify-content:flex-start;gap:5px;margin:10px 0}
+.talk-suggestion{border-radius:100px;background:#eff1ec;color:#1f3e51;border:1px solid #ccd6d3;padding:6px 9px;min-height:34px;font:530 clamp(11px,3vw,13px)/1.35 var(--sans);letter-spacing:.01em}
+.talk-suggestion:hover{background:#e0e9e6}
+#talkForm{position:relative}
+#talkForm input{background:white;border-radius:9px;padding:10px 47px 10px 13px;width:100%;height:48px;font:460 16px/1.5 var(--sans);letter-spacing:0}
+#talkForm input::placeholder{font-size:14px;color:#607180}
+#talkForm button{display:grid;place-items:center;position:absolute;right:5px;top:5px;border-radius:50%;width:38px;height:38px;color:white;background:var(--red)}
+.welcome-invitation .primary{margin-top:14px}
+@media(max-height:730px){.welcome-invitation .welcome-portrait{height:32svh}.welcome-invitation .welcome-copy{padding-top:10px}.talk-line p{font-size:14px;line-height:1.65}.talk-options{margin-block:7px}.talk-suggestion{padding-inline:7px}.welcome-invitation .primary{margin-top:10px}.talk-line h1{margin-block:3px}}
+@media(max-height:620px),(max-width:350px){.welcome-invitation{padding-top:6px}.talk-suggestion{padding-inline:6px;font-size:10.5px}.talk-line p{line-height:1.55;margin:4px 0}.welcome-invitation .welcome-portrait{height:30svh}.welcome-invitation .primary{min-height:45px;padding-block:9px}.talk-options{gap:4px}}
 
 </style></head>
 <body><main id="app" tabindex="-1"></main>
@@ -4907,11 +4946,7 @@ function invitation() {
       ${portrait()}
     </div>
     <div class="welcome-copy">
-      ${bookline('物語案内人からの招待')}
-      <div data-voice>
-        <h1 id="welcome-title">本の街へ、ようこそ。</h1>
-        <p>「この子は、黒猫のしおり。四つの店に栞を一枚ずつ置いてきました。栞に隠れたことばを、一緒に探しませんか？」</p>
-      </div>
+      ${talkView()}
       ${btn('guidelines','物語調査員になる')}
     </div>
   </article>`;
@@ -4983,12 +5018,13 @@ function mountWalkDesktop() {
       <div class="jh-mast">${img('mark')}<span>JIMBOCHO<br>STORY WALK</span></div>
       <h1 id="jh-title">まち歩きの流れ</h1>
       <ol class="jh-flow">${walkFlow.map(([label],i) => `
-        <li${i===0?' aria-current="step"':''}><span aria-hidden="true">${num(i)}</span>${label}</li>`).join('')}
+        <li><button type="button" data-jump="${i}"${i===0?' aria-current="step"':''}><span aria-hidden="true">${num(i)}</span>${label}${I('arrow')}</button></li>`).join('')}
       </ol>
       <div class="jh-count" role="status">
         <span class="jh-marks" aria-hidden="true">${tones.map(color=>`<i style="--jh-tone:${color}"></i>`).join('')}</span>
         <span>集めた栞 <b>0</b> / 4</span>
       </div>
+      <button type="button" hidden class="jh-return" data-jump="-1">${I('back')}元の進行に戻る</button>
     </aside>
     <aside class="jh-extra" aria-label="スマートフォンと印刷用の資料">
       <div class="jh-scan">
@@ -5006,22 +5042,35 @@ function mountWalkDesktop() {
       </nav>
     </aside>
   </section>`;
+  $('.jh-index').addEventListener('click',e=>{
+    const button=e.target.closest('button[data-jump]');
+    if(button)sendWalkJump(Number(button.dataset.jump));
+  });
 }
 
-// 表示中の場面と栞の数だけを端末から外側の目次に反映する。
+function validWalkJump(n){ return Number.isInteger(n) && n>=-1 && n<walkFlow.length }
+function sendWalkJump(index){
+  const frame=walkDevice();
+  if(!frame || !validWalkJump(index))return;
+  if(frame.dataset.ready)frame.contentWindow.postMessage({type:'walk.jump',index},walkTarget);
+  else frame.dataset.jump=String(index);
+}
+
+// 目次には場面と栞の数、プレビュー中かどうかだけを通知する。
 function reportWalkProgress() {
   if (!walkEmbedded) return;
-  window.parent.postMessage({type:'walk.progress', page:state.page, count:count()}, walkTarget);
+  window.parent.postMessage({type:'walk.progress', page:state.page, count:count(), preview:window.walkPreview===true}, walkTarget);
 }
-function updateWalkProgress(page, total) {
+function updateWalkProgress(page, total, preview) {
   const current = walkFlow.findIndex(([,pages])=>pages.includes(page));
   if (current < 0 || !Number.isInteger(total) || total<0 || total>4) return;
-  $$('.jh-flow li').forEach((row,i)=>{
+  $$('.jh-flow button').forEach((row,i)=>{
     if(i===current)row.setAttribute('aria-current','step');
     else row.removeAttribute('aria-current');
   });
   $$('.jh-marks i').forEach((el,i)=>el.classList.toggle('jh-found',i<total));
   $('.jh-count b').textContent = total;
+  $('.jh-return').hidden = preview!==true;
 }
 function forwardWalkEntry(hash) {
   const frame = walkDevice();
@@ -5036,7 +5085,10 @@ function forwardWalkEntry(hash) {
 window.addEventListener('message', e=>{
   if (!e.data || (e.origin !== location.origin && !(walkFile && e.origin === 'null'))) return;
   if (walkEmbedded) {
-    if (e.source === window.parent && e.data.type === 'walk.open' && walkEntries.includes(e.data.hash)) {
+    if(e.source!==window.parent)return;
+    if(e.data.type==='walk.jump' && validWalkJump(e.data.index) && typeof window.walkJump==='function') {
+      window.walkJump(e.data.index);
+    } else if (e.data.type === 'walk.open' && walkEntries.includes(e.data.hash)) {
       openWalkEntry(e.data.hash);
     }
     return;
@@ -5044,11 +5096,16 @@ window.addEventListener('message', e=>{
   const frame = walkDevice();
   if (!frame || e.source !== frame.contentWindow || e.data.type !== 'walk.progress') return;
   frame.dataset.ready = '1';
-  updateWalkProgress(e.data.page, e.data.count);
+  updateWalkProgress(e.data.page, e.data.count, e.data.preview);
   if (frame.dataset.pending) {
     const hash = frame.dataset.pending;
     delete frame.dataset.pending;
     forwardWalkEntry(hash);
+  }
+  if(frame.dataset.jump!==undefined){
+    const index=Number(frame.dataset.jump);
+    delete frame.dataset.jump;
+    sendWalkJump(index);
   }
 });
 
@@ -5059,7 +5116,7 @@ let state=def(), stored=true;
 try{Object.assign(state,JSON.parse(localStorage.getItem(key)||'{}'))}catch(e){stored=false}
 const safe=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const name=()=>safe(state.name||'しおり');
-const save=()=>{try{localStorage.setItem(key,JSON.stringify(state))}catch(e){stored=false}};
+const save=()=>{if(window.walkPreview)return;try{localStorage.setItem(key,JSON.stringify(state))}catch(e){stored=false}};
 let timer, tab='all', mode='map';
 function flash(message){let t=$('#toast');t.textContent=message;t.className='show';clearTimeout(timer);timer=setTimeout(()=>t.className='',2850)}
 const icons={
@@ -5267,7 +5324,7 @@ function speak(){
 }
 function render(top=true){
  closeSensors();
- if(typeof showWalkDesktop==='function'&&showWalkDesktop()){mountWalkDesktop();return}
+ if(showWalkDesktop()){mountWalkDesktop();return}
  if(dialog.open)dialog.close();
  if(top)window.speechSynthesis?.cancel();
  const pages={cover,invitation,guidelines,intro,field,arrival,investigate,discovery,cert:certificate,map:mapScreen,mission,story,pass,reward,collection,puzzle,end:ending};
@@ -5278,7 +5335,7 @@ function render(top=true){
  startGuide();
  if(top){window.scrollTo(0,0);A.focus({preventScroll:true});speak()}
  save()
- if(typeof reportWalkProgress==='function')reportWalkProgress()
+ reportWalkProgress()
 }
 function go(page){
  if(page==='map'){
@@ -5754,7 +5811,7 @@ function startGuide(){
   else if(!reduced&&studio)id=requestAnimationFrame(motion)
  };
  const observer=new IntersectionObserver(([entry])=>{onscreen=entry.isIntersecting;refresh()});
- activeGuide={host,say(v){voice=v},release(){
+ activeGuide={host,respond(){react=elapsed;attention=elapsed+3.5;if(video){video.currentTime=0;video.play().catch(()=>{})}},say(v){voice=v},release(){
   awake=false;cancelAnimationFrame(startup);host.classList.remove("running");observer.disconnect();ro?.disconnect();cancelAnimationFrame(id);
   video?.pause();video?.remove();if(studio?.canvas.parentNode===host)studio.canvas.remove();
   document.removeEventListener('visibilitychange',refresh)
@@ -5788,6 +5845,87 @@ dialog.addEventListener('close',()=>{
  startGuide()
 });
 quietGuide.addEventListener('change',()=>{stopGuide();startGuide()});
+
+
+// Chapter previews never replace the visitor's saved walk.
+window.walkPreview=false;
+let savedWalk=null,lastSpot=0;
+window.walkJump=function(index){
+ if(!walkEmbedded||!Number.isInteger(index)||index< -1||index>4)return;
+ if(index===-1){
+  if(!savedWalk)return;
+  ({state,mode,mapFocus,tab,readFrom,skip,catPhoto,arrivedByGPS,conversation}=savedWalk);
+  savedWalk=null;window.walkPreview=false;render();return
+ }
+ if(!savedWalk){
+  savedWalk={state,mode,mapFocus,tab,readFrom,skip,catPhoto,arrivedByGPS,conversation};
+  lastSpot=state.page==='map'?mapFocus:state.shop;
+  state=JSON.parse(JSON.stringify(state));catPhoto='';conversation=freshDialogue()
+ }else if(state.page==='map')lastSpot=mapFocus;
+ else if(!['puzzle','end'].includes(state.page))lastSpot=state.shop;
+ window.walkPreview=true;
+ const order=state.visited.slice();
+ state={...def(),shop:lastSpot,registered:index!==0,name:state.name||'しおり',audio:state.audio,stampDate:now(),notes:{...state.notes},demo:true};
+ mode='map';mapFocus=lastSpot;tab='all';skip=false;readFrom='map';arrivedByGPS=false;
+ if(index===0)conversation=freshDialogue();
+ if(index>=3){
+  const all=[...new Set([...order,lastSpot,0,1,2,3])];
+  state.visited=all;state.discovered=all.slice();state.solved=index===4;
+  if(index===4){state.mask=cross.slice();state.flip=[0,1,2,3]}
+ }
+ go(['invitation','map','investigate','puzzle','end'][index])
+};
+function freshDialogue(){return {line:'黒猫のしおりと、四つの店に眠る物語を探してみませんか。まずは何が気になりますか？',ask:'',topic:'',shop:-1,turn:0,alias:''}}
+let conversation=freshDialogue();
+function suggestions(){
+ const a=conversation.shop>=0?['どこにあるの？','どんな謎？','ほかのお店は？']:['おすすめの店は？','猫の名前は？','遊び方は？'];
+ return a.map(q=>'<button type="button" class="talk-suggestion">'+q+'</button>').join('')
+}
+function talkView(){
+ return `<div class="talk-head"><span>物語案内人</span><span class="talk-echo">${safe(conversation.ask)}</span></div>
+ <div data-voice aria-live="polite" aria-atomic="true" class="talk-line"><h1 id="welcome-title">${conversation.ask?'':'本の街へ、ようこそ。'}</h1><p>${safe(conversation.line)}</p></div>
+ <div class="talk-options">${suggestions()}</div>
+ <form id="talkForm"><input type="text" id="guideText" aria-label="案内人に話しかける" autocomplete="off" maxlength="96" placeholder="案内人に話しかける…"><button type="submit" aria-label="送信">${I('arrow')}</button></form>`
+}
+function talkTo(raw){
+ const q=raw.trim(),m=normalize(q).toLowerCase(),c=conversation;
+ if(!q||!$('#talkForm'))return;
+ c.turn++;c.ask=q;
+ const topic=(i,msg)=>{c.shop=i;state.shop=i;c.topic='shop';return msg};
+ const me=c.alias?c.alias+'さん、':'';
+ const shopTips=[
+  '八木書店はいかがですか。太宰治が一人の編集者に書いた、八枚もの詫び状が手がかりです。',
+  '書泉グランデでは、本の中から飛び出したような騎士が店番をしたそうですよ。どんな姿だったと思います？',
+  'それならティーハウスタカノへ。ミルクを注ぐ手をどの色で止めるか、店主の話を聞いてみましょう。',
+  '文房堂に行ってみませんか。猫の版画を一枚刷ると、猫がふっと振り向くんです。なぜでしょうね。'
+ ];
+ const user=q.match(/^(?:わたしは|僕は|私は|名前は|ぼくは|私の名前は|ぼくのなまえは)([^、。！？!?]{1,12}?)(?:です|といいます|と申します)[。！!]?$/);
+ const i=c.shop;
+ let reply='';
+ if(user&&!/好き|すき|嫌い|苦手/.test(q)){c.alias=user[1];reply=c.alias+'さん、はじめまして。しおりも覚えたようですよ。古書と紅茶、どちらがお好きですか？'}
+ else if(/ありがとう|さんきゅ|たすか|助か/.test(m))reply=me+'どういたしまして。寄り道も調査のうちですよ。ほかに気になるものはありますか？';
+ else if(/写真|かめら|撮[るり影]|えはがき|絵はがき/.test(m))reply=topic(3,'猫を撮るなら文房堂の調査です。撮影できる場所で一枚どうぞ。撮れないときは、私の挿絵でも遊べますよ。');
+ else if(/しおりって|猫の名前|ねこのなまえ|この子|ねこの名前|くろねこ|黒猫|しおりのこと/.test(m))reply=topic(3,'この子は「しおり」。本に挟む栞と同じ名前です。猫がお好きなら、文房堂の版画から始めてみませんか？');
+ else if(/あなた|おじい|案内人|お名前|誰|だれ|自己紹介/.test(m))reply='私はこの古書店の店主で、街の物語の案内人です。隣の黒猫はしおり。今日は一緒に、どんなものを探しましょう？';
+ else if(i>=0&&/どこ|場所|住所|行き方|道順|最寄/.test(m))reply=S[i].name+'は'+S[i].address.replace('東京都千代田区','')+'です。'+S[i].landmark;
+ else if(i>=0&&/どんな謎|くいず|ひんと|もっと|くわしく|詳しく|なぜ|どうして|続き|つづき/.test(m))reply=['太宰が詫びたのは、ある短編をめぐる出来事。題名の最初の二文字は、能と同じ舞台で演じる芸能です。','目を閉じて、中世の本棚を想像してください。兜と鎧をまとった店番、何者でしょうね。','赤れんが色の紅茶に、牛乳をもうひと注ぎ。飲み頃の色には、牛乳の英語名が入りますよ。','板から紙へ絵を移すと、左右が入れ替わるんです。しおりをモデルに試してみましょう。'][i];
+ else if(/ほかの|他の|別の|次の|違う/.test(m))reply=topic((i+1)%4,shopTips[(i+1)%4]);
+ else if(/紅茶|こうちゃ|おちゃ|お茶|喫茶|みるく|かふぇ|休憩|たかの|珈琲|こーひー|疲れ/.test(m))reply=topic(2,shopTips[2]);
+ else if(/ねこ|猫|にゃ|かわいい|可愛い|文房堂|画材|美術|版画|あーと|絵/.test(m))reply=topic(3,shopTips[3]);
+ else if(/書泉|ぐらんで|きし|騎士|鎧|歴史|中世|趣味|まんが|漫画/.test(m))reply=topic(1,shopTips[1]);
+ else if(/太宰|だざい|手紙|文豪|八木|小説|古書|本屋|古本|読書|文学/.test(m))reply=topic(0,shopTips[0]);
+ else if(/時間|無料|費用|料金|お金|何分|いくら/.test(m))reply='体験版は無料です。今日はお店へ行かずに、この画面だけで最後まで試せます。途中で本を閉じても、同じブラウザで再開できますよ。';
+ else if(/あそび|遊び|遊ぶ|どうや|進め|みっしょん|謎|栞|しおり|何を|なにする|始め|はじめ方|やり方/.test(m))reply='四つのお店で物語を一つずつ探すと、栞が四枚そろいます。最後に並べて、裏の文字に隠れた言葉を見つけてくださいね。';
+ else if(/おすすめ|お勧め|どこ|最初|店|まよ|お任せ|おまかせ/.test(m))reply=topic((i+1)%4,shopTips[(i+1)%4]);
+ else if(/神保町|じんぼうちょう|まちあるき|街歩き/.test(m))reply='ここは本の街、神保町。古書店から画材店、紅茶の香る地下のお店まで、少し歩くだけで物語が変わるんです。';
+ else if(/こんにちは|こんにちわ|はじめまして|よろしく|おはよう|こんばんは|やあ|はろー|hello|はい|どうも/.test(m))reply=me+'ようこそ。しおりもごあいさつしていますよ。今日は本を探しに？　それとも、猫に会いに？';
+ else reply=me+'「'+[...q].slice(0,16).join('')+([...q].length>16?'…':'')+'」ですか。'+(c.turn%2?'お話を聞かせてくれてありがとう。神保町で気になるのは、古い本、猫、それとも紅茶ですか？':'この街の四つのお店ならご案内できますよ。気になるものを一つ教えてください。');
+ c.line=reply;
+ $('.talk-echo').textContent=q;$('#welcome-title').textContent='';$('.talk-line p').textContent=reply;$('.talk-options').innerHTML=suggestions();$('#guideText').value='';
+ activeGuide?.respond?.();if(state.audio)speak()
+}
+document.addEventListener('submit',e=>{if(e.target.id==='talkForm'){e.preventDefault();talkTo($('#guideText').value)}});
+document.addEventListener('click',e=>{const b=e.target.closest('.talk-suggestion');if(b)talkTo(b.textContent)});
 
 
 function backToTask(){
